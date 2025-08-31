@@ -1,0 +1,277 @@
+.container {
+  --bg-color: #0c0a18;
+  --text-color: #ffffff;
+
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-color);
+}
+
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  z-index: 1;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+  display: block;
+  will-change: transform;
+}
+
+.layer.full {
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sky {
+  z-index: 2;
+  top: 0;
+  height: 100%;
+  background-image: url('/celestials-fox/Background/sky.png');
+  background-repeat: repeat-x;
+  width: 200%;
+  background-size: auto 100%;
+  background-position: 0 0;
+  will-change: transform;
+  animation: scrollSlowTransform 60s linear infinite;
+}
+
+.stars {
+  z-index: 3;
+  top: 0;
+  height: 100%;
+  background-image: url('/celestials-fox/Background/starts.png');
+  background-repeat: repeat-x;
+  width: 200%;
+  background-size: auto 100%;
+  background-position: 0 0;
+  opacity: 0.95;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: twinkle 6s linear infinite, scrollSlowTransform 120s linear infinite;
+}
+
+.trees {
+  z-index: 4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 120%;
+  width: 200%;
+  background-image: url('/celestials-fox/Background/big tree.png');
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: 0 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: scrollMediumTransform 40s linear infinite;
+}
+
+.road {
+  z-index: 5;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 35vh;
+  width: 200%;
+  background-image: url('/celestials-fox/Background/road.png');
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: 0 100%;
+  will-change: transform;
+  animation: scrollFastTransform 6s linear infinite;
+}
+
+.stones {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 35vh;
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform;
+  animation: stonesScroll 6s linear infinite;
+}
+
+.stone {
+  position: absolute;
+  bottom: 10vh;
+  transform-origin: center bottom;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+  will-change: transform, left, bottom;
+}
+
+.stone[data-depth="near"] { transform: scale(1); }
+.stone[data-depth="mid"] { transform: scale(0.92); opacity: 0.95; }
+.stone[data-depth="far"] { transform: scale(0.84); opacity: 0.9; }
+
+.content {
+  position: relative;
+  z-index: 6;
+  color: var(--text-color);
+  text-align: center;
+  padding-top: 48px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.fox {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10vh;
+  width: 14rem;
+  height: auto;
+  pointer-events: none;
+}
+
+.jump {
+  animation: hop 1700ms cubic-bezier(.22,.9,.36,1) forwards;
+}
+
+@keyframes hop {
+  0% { transform: translateX(-50%) translateY(0); }
+  30% { transform: translateX(-50%) translateY(-20vh); }
+  60% { transform: translateX(-50%) translateY(-10vh); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes scrollSlow {
+  from { background-position: 0 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes scrollSlowAlt {
+  from { background-position: 0 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes scrollMedium {
+  from { background-position: 0 0; }
+  to { background-position: -50% 0; }
+}
+
+@keyframes scrollFast {
+  from { background-position: 0 100%; }
+  to { background-position: -100% 100%; }
+}
+
+@keyframes scrollSlowTransform {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scrollMediumTransform {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scrollFastTransform {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.9; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: 0.9; transform: translateY(0px); }
+}
+
+@keyframes stonesScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.gameOver .layer,
+.gameOver .stones,
+.gameOver .fox {
+  animation-play-state: paused !important;
+}
+
+.startOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  background: linear-gradient(180deg, rgba(3,6,23,0.6), rgba(3,6,23,0.85));
+  backdrop-filter: blur(4px);
+}
+
+.startCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  box-shadow: 0 12px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  text-align: center;
+}
+
+.startTitle {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+}
+
+.startSubtitle {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  max-width: 34rem;
+}
+
+.playButton {
+  --g1: #7b61ff;
+  --g2: #4fd1c5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(123,97,255,0.18), 0 4px 14px rgba(79,209,197,0.08);
+  transition: transform 180ms cubic-bezier(.2,.9,.25,1), box-shadow 180ms;
+}
+
+.playButton:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(123,97,255,0.22), 0 8px 24px rgba(79,209,197,0.12);
+}
+
+.playButton:active {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+  .startCard { padding: 1.25rem 1rem; }
+  .startTitle { font-size: 1.1rem; }
+  .playButton { padding: 0.8rem 1.2rem; font-size: 1rem; }
+}

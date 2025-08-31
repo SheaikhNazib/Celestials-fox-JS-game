@@ -1,0 +1,30 @@
+
+:root {
+  --bg-color: #0c0a18;
+  --text-color: #ffffff;
+}
+
+.celestials-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-color);
+}
+
+.celestials-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  z-index: 1;
+}
+
+.celestials-layer { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+.celestials-sky { z-index: 2; top: 0; height: 100%; object-fit: cover; }
+.celestials-stars { z-index: 3; top: 0; height: 100%; object-fit: cover; opacity: 0.95; mix-blend-mode: screen; }
+.celestials-trees { z-index: 4; bottom: 0; height: auto; max-height: 65vh; object-fit: contain; }
+.celestials-road { z-index: 5; bottom: 0; height: auto; max-height: 40vh; object-fit: contain; }
+.celestials-content { position: relative; z-index: 6; color: var(--text-color); text-align: center; padding-top: 48px; }
